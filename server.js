@@ -65,8 +65,8 @@ const server = createServer((req, res) => {
   }
 
   // ── Fichiers statiques (les pages HTML du frontend) ───────
-  let filePath = join('./public', path === '/' ? 'index.html' : path);
-  if (!existsSync(filePath)) filePath = './public/index.html';
+  let filePath = join('../front', path === '/' ? 'login-page.html' : path);
+  if (!existsSync(filePath)) filePath = '../front/login-page.html';
   if (existsSync(filePath)) {
     const ext  = extname(filePath);
     res.writeHead(200, { 'Content-Type': MIME[ext] || 'text/plain' });
